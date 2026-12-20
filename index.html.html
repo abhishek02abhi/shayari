@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ek Khaas Raaz — Sirf Tumhare Liye</title>
+  <!-- Google Fonts: Playfair Display, Great Vibes, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --bg-deep: #080410;
+      --bg-mid: #180b29;
+      --bg-plum: #281038;
+      --rose-gold: #e6b8a2;
+      --rose-light: #f9dcc4;
+      --crimson: #b51748;
+      --crimson-glow: #ff4d79;
+      --gold: #f5d08a;
+      --text-main: #fdf6f0;
+      --text-muted: rgba(249, 220, 196, 0.72);
+      --glass-bg: rgba(20, 10, 32, 0.62);
+      --glass-border: rgba(230, 184, 162, 0.28);
+      --ease-velvet: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      position: relative;
+    }
+
+    /* Animated Midnight Velvet Gradient Background */
+    body {
+      background: linear-gradient(135deg, #080410 0%, #180b29 45%, #281038 80%, #140822 100%);
+      background-size: 300% 300%;
+      animation: velvetShift 18s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes velvetShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Dynamic warm overlay driven by Step 4 slider & Finale */
+    #warm-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 55%, rgba(230, 150, 130, 0.28), rgba(181, 23, 72, 0.16) 45%, transparent 75%);
+      transition: opacity 0.45s ease;
+    }
+
+    /* Background Canvas (Stars, Fireflies, Petals, Celebration Particles) */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Ambient Bokeh Orbs */
+    .bokeh {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.32;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .bokeh-1 {
+      width: 280px; height: 280px;
+      background: #6a1b4d;
+      top: -60px; left: -80px;
+    }
+    .bokeh-2 {
+      width: 320px; height: 320px;
+      background: #3d1c5a;
+      bottom: -80px; right: -60px;
+      animation-delay: -5s;
+    }
+    .bokeh-3 {
+      width: 200px; height: 200px;
+      background: rgba(230, 184, 162, 0.22);
+      top: 40%; left: 60%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -25px) scale(1.12); }
+    }
+
+    /* Soft Glowing Crescent Moon SVG */
+    .crescent-moon {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      width: 58px;
+      height: 58px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 0 18px rgba(249, 220, 196, 0.55));
+      animation: moonGlow 6s ease-in-out infinite alternate;
+    }
+    @media (min-width: 640px) {
+      .crescent-moon { width: 72px; height: 72px; top: 24px; left: 28px; }
+    }
+    @keyframes moonGlow {
+      from { transform: translateY(0) rotate(-6deg); opacity: 0.85; }
+      to { transform: translateY(-4px) rotate(2deg); opacity: 1; }
+    }
+
+    /* Discreet Sound Toggle Button */
+    #sound-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(20, 10, 32, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--rose-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    #sound-toggle:hover, #sound-toggle:active {
+      border-color: var(--rose-gold);
+      transform: scale(1.06);
+      box-shadow: 0 0 16px rgba(230, 184, 162, 0.35);
+    }
+
+    /* =====================================================================
+       CONSTELLATION PROGRESS BAR (Steps 1 - 5)
+       ===================================================================== */
+    #progress-wrapper {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 1;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+    #progress-wrapper.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-16px);
+    }
+    .constellation-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    @media (min-width: 480px) {
+      .constellation-track { gap: 36px; }
+    }
+    .constellation-line-bg {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 50%;
+      height: 1px;
+      background: rgba(230, 184, 162, 0.25);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+    .constellation-line-fill {
+      position: absolute;
+      left: 6px;
+      top: 50%;
+      height: 1.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose-gold), var(--gold));
+      box-shadow: 0 0 8px rgba(245, 208, 138, 0.7);
+      transform: translateY(-50%);
+      z-index: 1;
+      transition: width 0.6s var(--ease-velvet);
+    }
+    .constellation-node {
+      position: relative;
+      z-index: 2;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgba(24, 11, 41, 0.9);
+      border: 1.5px solid rgba(230, 184, 162, 0.45);
+      transition: all 0.45s var(--ease-velvet);
+    }
+    .constellation-node.active {
+      background: var(--gold);
+      border-color: #fff6e0;
+      transform: scale(1.3);
+      box-shadow: 0 0 12px rgba(245, 208, 138, 0.9), 0 0 22px rgba(230, 184, 162, 0.5);
+    }
+    .constellation-node.done {
+      background: var(--rose-gold);
+      border-color: var(--rose-light);
+      box-shadow: 0 0 8px rgba(230, 184, 162, 0.7);
+    }
+    #progress-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    /* =====================================================================
+       MAIN STAGE CONTAINER & GLASS CARDS
+       ===================================================================== */
+    #app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 580px;
+      padding: 88px 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .stage {
+      width: 100%;
+      display: none;
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      transition: opacity 0.65s var(--ease-velvet), transform 0.65s var(--ease-velvet);
+    }
+    .stage.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .stage.exiting {
+      display: block;
+      opacity: 0;
+      transform: translateY(-20px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 240, 230, 0.12),
+        0 0 35px rgba(181, 23, 72, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .glass-card { padding: 44px 38px; border-radius: 30px; }
+    }
+
+    /* Decorative subtle corner shimmer inside glass card */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(249, 220, 196, 0.12), transparent 55%);
+    }
+
+    .step-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .stage-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.55rem, 5.2vw, 2.15rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(230, 184, 162, 0.2);
+    }
+
+    .stage-subtitle {
+      font-size: clamp(0.88rem, 3.2vw, 0.98rem);
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 220, 196, 0.45);
+      background: linear-gradient(135deg, #c2185b 0%, #8f1d4c 50%, #5e1742 100%);
+      color: #fff8f2;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(194, 24, 91, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: all 0.35s var(--ease-velvet);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(255, 77, 121, 0.55), 0 0 20px rgba(245, 208, 138, 0.28);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 184, 162, 0.32);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--rose-light);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-ghost:hover {
+      background: rgba(230, 184, 162, 0.14);
+      border-color: var(--rose-gold);
+    }
+
+    /* Reveal wrapper for progressive buttons */
+    .reveal-action {
+      margin-top: 24px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s var(--ease-velvet);
+    }
+    .reveal-action.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* =====================================================================
+       STEP 1: LOCKED MYSTERY DOOR
+       ===================================================================== */
+    .lock-orb {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 184, 162, 0.22) 0%, rgba(181, 23, 72, 0.18) 55%, transparent 72%);
+      border: 1px solid rgba(230, 184, 162, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: pulseLock 3s ease-in-out infinite;
+    }
+    .lock-orb::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 208, 138, 0.28);
+      animation: spinSlow 20s linear infinite;
+    }
+    @keyframes pulseLock {
+      0%, 100% { box-shadow: 0 0 22px rgba(230, 184, 162, 0.28), inset 0 0 18px rgba(181, 23, 72, 0.2); transform: scale(1); }
+      50% { box-shadow: 0 0 38px rgba(255, 77, 121, 0.45), inset 0 0 24px rgba(245, 208, 138, 0.25); transform: scale(1.04); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =====================================================================
+       STEP 2: TEEN EHSAAS (CLUE CARDS)
+       ===================================================================== */
+    .clue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    @media (min-width: 520px) {
+      .clue-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    }
+    .clue-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(230, 184, 162, 0.25);
+      border-radius: 18px;
+      padding: 20px 14px;
+      cursor: pointer;
+      transition: all 0.4s var(--ease-velvet);
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .clue-card:hover {
+      border-color: rgba(245, 208, 138, 0.55);
+      transform: translateY(-3px);
+      background: rgba(230, 184, 162, 0.08);
+    }
+    .clue-card.opened {
+      background: linear-gradient(160deg, rgba(181, 23, 72, 0.28), rgba(40, 16, 56, 0.85));
+      border-color: var(--rose-gold);
+      box-shadow: 0 0 24px rgba(230, 184, 162, 0.24);
+    }
+    .clue-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+      transition: transform 0.35s ease;
+    }
+    .clue-card.opened .clue-icon { transform: scale(0.9); }
+    .clue-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      color: var(--rose-light);
+      font-weight: 600;
+    }
+    .clue-text {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      margin-top: 8px;
+      display: none;
+      font-style: italic;
+      opacity: 0;
+      animation: fadeInSoft 0.55s ease forwards;
+    }
+    .clue-card.opened .clue-text { display: block; }
+    .clue-hint {
+      font-size: 0.7rem;
+      color: rgba(249, 220, 196, 0.55);
+      margin-top: 4px;
+    }
+    .clue-card.opened .clue-hint { display: none; }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       STEP 3: LIGHT UP THE NIGHT STARS
+       ===================================================================== */
+    .stars-stage {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 4px 10px;
+      flex-wrap: wrap;
+    }
+    .star-orb-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      outline: none;
+    }
+    .star-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(230, 184, 162, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.5s var(--ease-velvet);
+      color: rgba(230, 184, 162, 0.4);
+      font-size: 1.7rem;
+    }
+    .star-orb-btn:hover .star-circle {
+      border-color: rgba(245, 208, 138, 0.6);
+      transform: scale(1.06);
+    }
+    .star-orb-btn.lit .star-circle {
+      background: radial-gradient(circle, rgba(255, 232, 168, 0.45) 0%, rgba(230, 184, 162, 0.2) 60%, transparent 100%);
+      border-color: var(--gold);
+      color: #fff3c4;
+      box-shadow: 0 0 28px rgba(245, 208, 138, 0.7), 0 0 48px rgba(230, 184, 162, 0.35);
+      transform: scale(1.08);
+    }
+    .star-burst {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .star-orb-btn.lit .star-burst {
+      animation: burstRing 0.8s ease-out forwards;
+    }
+    @keyframes burstRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .star-caption {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.96rem;
+      color: rgba(249, 220, 196, 0.45);
+      transition: color 0.4s ease;
+    }
+    .star-orb-btn.lit .star-caption {
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(245, 208, 138, 0.5);
+    }
+    .star-counter {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--rose-light);
+      letter-spacing: 0.06em;
+    }
+
+    /* =====================================================================
+       STEP 4: SLIDE THE VEIL (CUSTOM RANGE SLIDER)
+       ===================================================================== */
+    .slider-wrap {
+      margin: 28px auto 14px;
+      width: 100%;
+      max-width: 380px;
+      position: relative;
+      padding: 12px 0;
+    }
+    .slider-track-visual {
+      position: relative;
+      height: 54px;
+      border-radius: 999px;
+      background: rgba(8, 4, 16, 0.65);
+      border: 1px solid rgba(230, 184, 162, 0.35);
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .slider-fill-visual {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(181, 23, 72, 0.45), rgba(245, 208, 138, 0.38));
+      border-radius: 999px;
+      pointer-events: none;
+      transition: width 0.06s linear;
+    }
+    .slider-target-icon {
+      margin-left: auto;
+      font-size: 1.35rem;
+      z-index: 2;
+      opacity: 0.7;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    input[type="range"].veil-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 5;
+      margin: 0;
+    }
+    input[type="range"].veil-slider:focus { outline: none; }
+    input[type="range"].veil-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff7e6, #f5d08a 55%, #d4967d 100%);
+      border: 2px solid #fff;
+      box-shadow: 0 0 20px rgba(245, 208, 138, 0.85), 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+    input[type="range"].veil-slider::-moz-range-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff7e6, #f5d08a 55%, #d4967d 100%);
+      border: 2px solid #fff;
+      box-shadow: 0 0 20px rgba(245, 208, 138, 0.85), 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+    #slider-teaser {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--rose-light);
+      min-height: 28px;
+      margin-top: 8px;
+      transition: all 0.3s ease;
+    }
+
+    /* =====================================================================
+       STEP 5: CRIMSON WAX SEAL & COUNTDOWN
+       ===================================================================== */
+    .wax-seal-area {
+      position: relative;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 8px;
+    }
+    .wax-seal-btn {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: 2px solid rgba(245, 208, 138, 0.65);
+      background: radial-gradient(circle at 35% 30%, #e02863 0%, #9c113d 52%, #590722 100%);
+      color: #fff3e6;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow:
+        0 12px 34px rgba(181, 23, 72, 0.55),
+        inset 0 2px 10px rgba(255, 200, 180, 0.35),
+        inset 0 -6px 14px rgba(0, 0, 0, 0.45);
+      animation: sealPulse 2.4s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-velvet), opacity 0.4s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 208, 138, 0.5);
+    }
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+    .wax-seal-btn .seal-emoji { font-size: 1.9rem; }
+    .wax-seal-btn .seal-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+    }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 10px 30px rgba(181, 23, 72, 0.5), 0 0 0 0 rgba(230, 184, 162, 0.35); }
+      50% { box-shadow: 0 14px 40px rgba(255, 77, 121, 0.65), 0 0 0 14px rgba(230, 184, 162, 0); }
+    }
+    .countdown-ring {
+      position: absolute;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, rgba(245, 208, 138, 0.2), rgba(181, 23, 72, 0.25));
+      box-shadow: 0 0 35px rgba(245, 208, 138, 0.45);
+    }
+    .countdown-ring.active { display: flex; }
+    .countdown-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.4rem;
+      font-weight: 600;
+      color: var(--gold);
+      animation: popCount 0.9s ease forwards;
+    }
+    @keyframes popCount {
+      0% { transform: scale(0.5); opacity: 0; }
+      35% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.95; }
+    }
+
+    /* =====================================================================
+       SHAYARI REVEAL STAGE
+       ===================================================================== */
+    .shayari-card {
+      background: rgba(16, 8, 28, 0.72);
+      border: 1px solid rgba(230, 184, 162, 0.36);
+      padding: 36px 22px 32px;
+    }
+    @media (min-width: 640px) {
+      .shayari-card { padding: 44px 40px 38px; }
+    }
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--rose-gold);
+      opacity: 0.85;
+    }
+    .ornament-divider span.line {
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, var(--rose-gold), transparent);
+    }
+    .shayari-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6.5vw, 2.7rem);
+      color: var(--rose-light);
+      font-weight: 400;
+      margin-bottom: 22px;
+      text-shadow: 0 0 18px rgba(230, 184, 162, 0.45);
+    }
+    .shayari-body {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .stanza {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .poetry-line {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.02rem, 3.6vw, 1.24rem);
+      line-height: 1.65;
+      color: #fff6ee;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s ease, transform 0.9s var(--ease-velvet);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .poetry-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #skip-shayari-btn {
+      font-size: 0.74rem;
+      color: rgba(249, 220, 196, 0.65);
+      background: transparent;
+      border: none;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: color 0.3s ease;
+    }
+    #skip-shayari-btn:hover { color: var(--rose-light); }
+    #skip-shayari-btn.hidden { display: none; }
+
+    /* =====================================================================
+       FINAL QUESTION STAGE
+       ===================================================================== */
+    .question-card {
+      background: linear-gradient(160deg, rgba(42, 14, 48, 0.78), rgba(20, 9, 30, 0.82));
+      border: 1px solid rgba(245, 208, 138, 0.38);
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .question-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.85rem, 6vw, 2.5rem);
+      color: var(--text-main);
+      margin-bottom: 30px;
+      text-shadow: 0 0 22px rgba(255, 77, 121, 0.35);
+    }
+    .question-playground {
+      position: relative;
+      width: 100%;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    #yes-btn {
+      padding: 14px 36px;
+      font-size: 1.05rem;
+      z-index: 3;
+      transition: all 0.35s var(--ease-velvet);
+    }
+    #no-btn {
+      padding: 13px 28px;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 184, 162, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--rose-light);
+      cursor: pointer;
+      z-index: 4;
+      transition: transform 0.35s var(--ease-velvet), background 0.3s ease;
+    }
+    #no-prompt {
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--rose-light);
+      font-style: italic;
+      min-height: 24px;
+      transition: opacity 0.3s ease;
+    }
+
+    /* =====================================================================
+       GRAND "ABHISHEK" REVEAL STAGE
+       ===================================================================== */
+    .finale-wrapper {
+      text-align: center;
+      padding: 20px 8px;
+      position: relative;
+    }
+    .finale-halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 340px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 208, 138, 0.28) 0%, rgba(230, 120, 140, 0.16) 40%, transparent 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      animation: haloPulse 4.5s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+    @keyframes haloPulse {
+      from { transform: translate(-50%, -50%) scale(0.92); opacity: 0.7; }
+      to { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+    }
+    .finale-intro {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 3.4vw, 1.15rem);
+      color: var(--rose-light);
+      opacity: 0.92;
+      margin-bottom: 6px;
+    }
+    .finale-subintro {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(245, 208, 138, 0.82);
+      margin-bottom: 14px;
+    }
+    .crown-heart {
+      font-size: 2rem;
+      display: inline-block;
+      animation: heartBeat 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 14px rgba(255, 77, 121, 0.7));
+      margin-bottom: 2px;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.22); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.14); }
+    }
+    .abhishek-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(4.1rem, 16vw, 7.2rem);
+      line-height: 1.08;
+      font-weight: 400;
+      background: linear-gradient(
+        110deg,
+        #fff6ee 0%,
+        #f5d08a 22%,
+        #e6a4a4 45%,
+        #ffffff 55%,
+        #f5d08a 75%,
+        #e6b8a2 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerName 4.2s linear infinite;
+      filter: drop-shadow(0 0 22px rgba(245, 208, 138, 0.48)) drop-shadow(0 0 42px rgba(255, 77, 121, 0.35));
+      padding: 6px 12px;
+    }
+    @keyframes shimmerName {
+      to { background-position: 240% center; }
+    }
+    .flourish-svg {
+      width: min(86%, 340px);
+      height: auto;
+      margin: -8px auto 18px;
+      display: block;
+    }
+    .flourish-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawFlourish 2s var(--ease-velvet) 0.35s forwards;
+    }
+    @keyframes drawFlourish {
+      to { stroke-dashoffset: 0; }
+    }
+    .finale-closing {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.6vw, 1.2rem);
+      color: #fff6f0;
+      line-height: 1.55;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+    }
+    .finale-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Warm atmospheric glow controlled dynamically -->
+  <div id="warm-overlay"></div>
+
+  <!-- Ambient Bokeh Orbs -->
+  <div class="bokeh bokeh-1"></div>
+  <div class="bokeh bokeh-2"></div>
+  <div class="bokeh bokeh-3"></div>
+
+  <!-- Interactive Starry / Petal / Celebration Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Soft Glowing Crescent Moon SVG -->
+  <svg class="crescent-moon" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="moonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff8e8" />
+        <stop offset="60%" stop-color="#f5d08a" />
+        <stop offset="100%" stop-color="#e6b8a2" />
+      </linearGradient>
+    </defs>
+    <path d="M68 18C49 20 34 36 34 56C34 76 49 92 68 94C62 96 56 97 49 97C24 97 4 77 4 52C4 27 24 7 49 7C56 7 62 9 68 12V18Z" fill="url(#moonGrad)" />
+    <circle cx="76" cy="30" r="2.2" fill="#fff8e8" opacity="0.9" />
+    <circle cx="88" cy="48" r="1.5" fill="#f5d08a" opacity="0.75" />
+  </svg>
+
+  <!-- Discreet Ambient Sound Toggle -->
+  <button id="sound-toggle" aria-label="Toggle soft chime sound" title="Sound On/Off">
+    <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+    <svg id="sound-icon-on" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+  </button>
+
+  <!-- Top Constellation Progress Indicator (Steps 1-5) -->
+  <div id="progress-wrapper">
+    <div class="constellation-track">
+      <div class="constellation-line-bg"></div>
+      <div class="constellation-line-fill" id="progress-fill"></div>
+      <div class="constellation-node active" data-step="1"></div>
+      <div class="constellation-node" data-step="2"></div>
+      <div class="constellation-node" data-step="3"></div>
+      <div class="constellation-node" data-step="4"></div>
+      <div class="constellation-node" data-step="5"></div>
+    </div>
+    <div id="progress-label">Raaz 1 / 5</div>
+  </div>
+
+  <!-- Main Interactive Container -->
+  <main id="app-container">
+
+    <!-- STEP 1: LOCKED MYSTERY DOOR -->
+    <section id="stage-1" class="stage visible">
+      <div class="glass-card">
+        <div class="lock-orb">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#f9dcc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="3"></rect>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            <circle cx="12" cy="16" r="1.3" fill="#f5d08a"></circle>
+          </svg>
+        </div>
+        <div class="step-kicker">Pehla Kadam</div>
+        <h1 class="stage-title">Ek khaas raaz chhupa hai yahan...</h1>
+        <p class="stage-subtitle">Koi hai jo bina kahe kuch kehna chahta hai. Kya aap is raaz ko kholna chahogi?</p>
+        <button class="btn-primary" id="btn-step1">Raaz Kholo 🔒</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: TEEN EHSAAS (CHOOSE A WHISPER) -->
+    <section id="stage-2" class="stage">
+      <div class="glass-card">
+        <div class="step-kicker">Doosra Raaz</div>
+        <h2 class="stage-title">Teen Ehsaas</h2>
+        <p class="stage-subtitle">Kisi bhi ek card par tap karo aur dekho kya chhupa hai...</p>
+
+        <div class="clue-grid">
+          <button class="clue-card" type="button" data-clue="khamoshi">
+            <span class="clue-icon">🌙</span>
+            <span class="clue-label">Khamoshi</span>
+            <span class="clue-hint">Tap karo</span>
+            <span class="clue-text">"Kabhi kabhi lafz kam pad jaate hain, aur aankhein sab keh deti hain."</span>
+          </button>
+
+          <button class="clue-card" type="button" data-clue="sukoon">
+            <span class="clue-icon">✨</span>
+            <span class="clue-label">Sukoon</span>
+            <span class="clue-hint">Tap karo</span>
+            <span class="clue-text">"Kuch logon ki maujoodgi hi raat ko khaas bana deti hai."</span>
+          </button>
+
+          <button class="clue-card" type="button" data-clue="khwahish">
+            <span class="clue-icon">🌹</span>
+            <span class="clue-label">Khwahish</span>
+            <span class="clue-hint">Tap karo</span>
+            <span class="clue-text">"Door rehkar bhi kisi ke sabse kareeb hone ka ehsaas..."</span>
+          </button>
+        </div>
+
+        <div class="reveal-action" id="step2-next-wrap">
+          <button class="btn-primary" id="btn-step2">Agla Raaz →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: LIGHT UP THE NIGHT STARS -->
+    <section id="stage-3" class="stage">
+      <div class="glass-card">
+        <div class="step-kicker">Teesra Raaz</div>
+        <h2 class="stage-title">Raat Ko Roshan Karo</h2>
+        <p class="stage-subtitle">Aage badhne ke liye teeno sitaaron ko touch karke jalao...</p>
+
+        <div class="stars-stage">
+          <button class="star-orb-btn" type="button" data-star="0">
+            <span class="star-circle">
+              <span class="star-burst"></span>
+              ★
+            </span>
+            <span class="star-caption">Muskaan</span>
+          </button>
+
+          <button class="star-orb-btn" type="button" data-star="1">
+            <span class="star-circle">
+              <span class="star-burst"></span>
+              ★
+            </span>
+            <span class="star-caption">Nazdeeki</span>
+          </button>
+
+          <button class="star-orb-btn" type="button" data-star="2">
+            <span class="star-circle">
+              <span class="star-burst"></span>
+              ★
+            </span>
+            <span class="star-caption">Ehsaas</span>
+          </button>
+        </div>
+
+        <div class="star-counter" id="star-counter">0 / 3 sitaare roshan</div>
+
+        <div class="reveal-action" id="step3-next-wrap">
+          <button class="btn-primary" id="btn-step3" disabled>Aage Badho ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: SLIDE THE VEIL -->
+    <section id="stage-4" class="stage">
+      <div class="glass-card">
+        <div class="step-kicker">Chautha Raaz</div>
+        <h2 class="stage-title">Bas Thoda Aur Kareeb...</h2>
+        <p class="stage-subtitle">Is chaand ko aage slide karke aakhiri parda hatao.</p>
+
+        <div class="slider-wrap">
+          <div class="slider-track-visual">
+            <div class="slider-fill-visual" id="slider-fill"></div>
+            <span class="slider-target-icon" id="slider-target">💖</span>
+          </div>
+          <input type="range" min="0" max="100" value="0" class="veil-slider" id="veil-slider" aria-label="Slide the moon to reveal" />
+        </div>
+
+        <div id="slider-teaser">Dheere dheere...</div>
+      </div>
+    </section>
+
+    <!-- STEP 5: BREAK THE CRIMSON WAX SEAL -->
+    <section id="stage-5" class="stage">
+      <div class="glass-card">
+        <div class="step-kicker">Aakhiri Raaz</div>
+        <h2 class="stage-title">Aakhiri Dastak</h2>
+        <p class="stage-subtitle">Ab saans thamo aur is wax seal ko tod kar padho jo dil se likha hai...</p>
+
+        <div class="wax-seal-area">
+          <button class="wax-seal-btn" id="wax-seal-btn" type="button">
+            <span class="seal-emoji">💌</span>
+            <span class="seal-text">Seal Todo</span>
+          </button>
+
+          <div class="countdown-ring" id="countdown-ring">
+            <span class="countdown-num" id="countdown-num">3</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHAYARI REVEAL STAGE -->
+    <section id="stage-shayari" class="stage">
+      <div class="glass-card shayari-card">
+        <div class="ornament-divider">
+          <span class="line"></span>
+          <span>✦</span>
+          <span class="line"></span>
+        </div>
+        <h2 class="shayari-title">Sirf Tumhare Liye...</h2>
+
+        <button id="skip-shayari-btn" type="button">Poori Ek Saath Padho</button>
+
+        <div class="shayari-body" id="shayari-body">
+          <div class="stanza">
+            <p class="poetry-line">Teri zulfon ki chhaon mein kuch raat guzaarni hai,</p>
+            <p class="poetry-line">Tere labon ki khamoshi se kuch baatein churani hain...💕</p>
+          </div>
+          <div class="stanza">
+            <p class="poetry-line">Teri saanson ki garmi mein khud ko bhool jaana hai,</p>
+            <p class="poetry-line">Tujhe baahon mein lekar har faasla mitana hai...</p>
+          </div>
+          <div class="stanza">
+            <p class="poetry-line">Na chaand 🌜 ki khwahish, na sitaaron ki talab hai,</p>
+            <p class="poetry-line">Bas teri nazdeekiyon mein dhal jaane ki talab hai...</p>
+          </div>
+          <div class="stanza">
+            <p class="poetry-line">Aaj lafzon se nahi, ehsaason se baat hogi,</p>
+            <p class="poetry-line">Tu kareeb ho mere, toh raat bhi kuch khaas hogi... ❤️‍🔥</p>
+          </div>
+        </div>
+
+        <div class="reveal-action" id="shayari-next-wrap">
+          <button class="btn-primary" id="btn-to-question">Ek chhota sa sawaal... ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL QUESTION STAGE -->
+    <section id="stage-question" class="stage">
+      <div class="glass-card question-card" id="question-card">
+        <div class="step-kicker">Bas Ek Sawaal</div>
+        <h2 class="question-heading">Are you 😊 happy</h2>
+
+        <div class="question-playground" id="question-playground">
+          <button class="btn-primary" id="yes-btn" type="button">Yes 💖</button>
+          <button id="no-btn" type="button">No 🙈</button>
+        </div>
+
+        <div id="no-prompt"></div>
+      </div>
+    </section>
+
+    <!-- GRAND "ABHISHEK" REVEAL STAGE -->
+    <section id="stage-finale" class="stage">
+      <div class="finale-wrapper">
+        <div class="finale-halo"></div>
+        <div class="crown-heart">💖</div>
+        <p class="finale-intro">Yeh lafz, yeh ehsaas... sirf dil se</p>
+        <p class="finale-subintro">With warmth &amp; a big smile —</p>
+        <div class="abhishek-name">Abhishek</div>
+
+        <!-- Animated SVG Calligraphy Flourish Underline -->
+        <svg class="flourish-svg" viewBox="0 0 360 36" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="flourishGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="transparent" />
+              <stop offset="20%" stop-color="#e6b8a2" />
+              <stop offset="50%" stop-color="#f5d08a" />
+              <stop offset="80%" stop-color="#e6b8a2" />
+              <stop offset="100%" stop-color="transparent" />
+            </linearGradient>
+          </defs>
+          <path class="flourish-path" d="M18 20 C 90 34, 150 6, 180 18 C 210 30, 270 6, 342 18" stroke="url(#flourishGrad)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+
+        <p class="finale-closing">Tumhari muskaan ne hi is raat ko khaas bana diya ✨💕</p>
+
+        <div class="finale-actions">
+          <button class="btn-ghost" id="btn-reread" type="button">Shayari Phir Se Padho 🔁</button>
+          <button class="btn-ghost" id="btn-restart" type="button">Shuru Se Dekho ✨</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      /* =================================================================
+         SOFT WEB AUDIO CHIME SYNTH (gracefully silent if muted/blocked)
+         ================================================================= */
+      let audioCtx = null;
+      let soundEnabled = false;
+
+      const soundToggle = document.getElementById('sound-toggle');
+      const iconOff = document.getElementById('sound-icon-off');
+      const iconOn = document.getElementById('sound-icon-on');
+
+      function initAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function playChime(freqs = [523.25, 659.25], duration = 0.7) {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now + idx * 0.08);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.08 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.08);
+            osc.stop(now + idx * 0.08 + duration + 0.05);
+          });
+        } catch (e) {}
+      }
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        iconOff.style.display = soundEnabled ? 'none' : 'block';
+        iconOn.style.display = soundEnabled ? 'block' : 'none';
+        if (soundEnabled) {
+          initAudio();
+          playChime([523.25, 659.25, 783.99], 0.8);
+        }
+      });
+
+      /* =================================================================
+         STAGE NAVIGATION & PROGRESS BAR
+         ================================================================= */
+      const progressWrapper = document.getElementById('progress-wrapper');
+      const progressFill = document.getElementById('progress-fill');
+      const progressLabel = document.getElementById('progress-label');
+      const nodes = document.querySelectorAll('.constellation-node');
+      const warmOverlay = document.getElementById('warm-overlay');
+
+      let currentStageId = 'stage-1';
+      let shayariTimers = [];
+      let celebrationMode = false;
+      let petalMode = false;
+
+      function updateProgress(stepNum) {
+        if (stepNum >= 1 && stepNum <= 5) {
+          progressWrapper.classList.remove('hidden');
+          progressLabel.textContent = `Raaz ${stepNum} / 5`;
+          progressFill.style.width = `${(stepNum - 1) * 25}%`;
+          nodes.forEach((node) => {
+            const s = Number(node.dataset.step);
+            node.classList.remove('active', 'done');
+            if (s < stepNum) node.classList.add('done');
+            if (s === stepNum) node.classList.add('active');
+          });
+        } else {
+          progressWrapper.classList.add('hidden');
+        }
+      }
+
+      function goToStage(nextId, stepNum = null) {
+        const currentEl = document.getElementById(currentStageId);
+        const nextEl = document.getElementById(nextId);
+        if (!nextEl || currentStageId === nextId) return;
+
+        currentEl.classList.remove('visible');
+        currentEl.classList.add('exiting');
+
+        setTimeout(() => {
+          currentEl.classList.remove('exiting');
+          currentEl.style.display = 'none';
+
+          nextEl.style.display = 'block';
+          void nextEl.offsetWidth; // force reflow
+          nextEl.classList.add('visible');
+          currentStageId = nextId;
+
+          if (stepNum !== null) {
+            updateProgress(stepNum);
+          } else {
+            progressWrapper.classList.add('hidden');
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 420);
+      }
+
+      /* =================================================================
+         STEP 1: LOCKED DOOR
+         ================================================================= */
+      document.getElementById('btn-step1').addEventListener('click', () => {
+        playChime([440, 554.37, 659.25], 0.65);
+        goToStage('stage-2', 2);
+      });
+
+      /* =================================================================
+         STEP 2: TEEN EHSAAS (CLUE CARDS)
+         ================================================================= */
+      const clueCards = document.querySelectorAll('.clue-card');
+      const step2NextWrap = document.getElementById('step2-next-wrap');
+      let openedClue = false;
+
+      clueCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          card.classList.add('opened');
+          playChime([523.25, 659.25], 0.55);
+          if (!openedClue) {
+            openedClue = true;
+            step2NextWrap.classList.add('show');
+          }
+        });
+      });
+
+      document.getElementById('btn-step2').addEventListener('click', () => {
+        playChime([587.33, 739.99], 0.65);
+        goToStage('stage-3', 3);
+      });
+
+      /* =================================================================
+         STEP 3: LIGHT UP THE NIGHT STARS
+         ================================================================= */
+      const starBtns = document.querySelectorAll('.star-orb-btn');
+      const starCounter = document.getElementById('star-counter');
+      const step3NextWrap = document.getElementById('step3-next-wrap');
+      const btnStep3 = document.getElementById('btn-step3');
+      const litStars = new Set();
+
+      starBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.star;
+          if (!litStars.has(id)) {
+            litStars.add(id);
+            btn.classList.add('lit');
+            const pitch = 523.25 + litStars.size * 90;
+            playChime([pitch, pitch * 1.25], 0.6);
+            starCounter.textContent = `${litStars.size} / 3 sitaare roshan`;
+            if (litStars.size === 3) {
+              btnStep3.disabled = false;
+              step3NextWrap.classList.add('show');
+              playChime([523.25, 659.25, 783.99, 1046.5], 0.9);
+            }
+          }
+        });
+      });
+
+      btnStep3.addEventListener('click', () => {
+        playChime([659.25, 880], 0.6);
+        goToStage('stage-4', 4);
+      });
+
+      /* =================================================================
+         STEP 4: SLIDE THE VEIL
+         ================================================================= */
+      const veilSlider = document.getElementById('veil-slider');
+      const sliderFill = document.getElementById('slider-fill');
+      const sliderTeaser = document.getElementById('slider-teaser');
+      const sliderTarget = document.getElementById('slider-target');
+      let step4Completed = false;
+
+      function handleSliderValue(val) {
+        if (step4Completed) return;
+        sliderFill.style.width = `${val}%`;
+        warmOverlay.style.opacity = `${(val / 100) * 0.85}`;
+        sliderTarget.style.transform = `scale(${1 + val / 280})`;
+
+        if (val < 30) {
+          sliderTeaser.textContent = 'Dheere dheere...';
+        } else if (val < 70) {
+          sliderTeaser.textContent = 'Dil ki dhadkan tez ho rahi hai...';
+        } else if (val < 92) {
+          sliderTeaser.textContent = 'Bas pahunch gaye...';
+        } else {
+          sliderTeaser.textContent = 'Parda hat gaya ✨';
+        }
+
+        if (val >= 95) {
+          completeStep4();
+        }
+      }
+
+      function completeStep4() {
+        if (step4Completed) return;
+        step4Completed = true;
+        veilSlider.value = 100;
+        sliderFill.style.width = '100%';
+        sliderTeaser.textContent = 'Parda hat gaya ✨';
+        playChime([523.25, 659.25, 783.99], 0.85);
+        setTimeout(() => {
+          goToStage('stage-5', 5);
+        }, 520);
+      }
+
+      veilSlider.addEventListener('input', (e) => {
+        handleSliderValue(Number(e.target.value));
+      });
+
+      veilSlider.addEventListener('change', (e) => {
+        if (Number(e.target.value) >= 90) {
+          completeStep4();
+        }
+      });
+
+      /* =================================================================
+         STEP 5: BREAK THE CRIMSON WAX SEAL & COUNTDOWN
+         ================================================================= */
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+      const countdownRing = document.getElementById('countdown-ring');
+      const countdownNum = document.getElementById('countdown-num');
+      let sealBroken = false;
+
+      waxSealBtn.addEventListener('click', () => {
+        if (sealBroken) return;
+        sealBroken = true;
+        playChime([440, 523.25, 659.25], 0.7);
+        waxSealBtn.style.opacity = '0';
+        waxSealBtn.style.transform = 'scale(0.6)';
+
+        setTimeout(() => {
+          waxSealBtn.style.display = 'none';
+          countdownRing.classList.add('active');
+          let count = 3;
+          countdownNum.textContent = count;
+
+          const tick = setInterval(() => {
+            count--;
+            if (count > 0) {
+              countdownNum.textContent = count;
+              countdownNum.style.animation = 'none';
+              void countdownNum.offsetWidth;
+              countdownNum.style.animation = 'popCount 0.9s ease forwards';
+              playChime([440 + (3 - count) * 110], 0.4);
+            } else {
+              clearInterval(tick);
+              playChime([523.25, 659.25, 783.99, 1046.5], 1.1);
+              petalMode = true;
+              goToStage('stage-shayari', null);
+              setTimeout(startShayariReveal, 600);
+            }
+          }, 950);
+        }, 300);
+      });
+
+      /* =================================================================
+         SHAYARI LINE-BY-LINE REVEAL
+         ================================================================= */
+      const poetryLines = document.querySelectorAll('.poetry-line');
+      const skipBtn = document.getElementById('skip-shayari-btn');
+      const shayariNextWrap = document.getElementById('shayari-next-wrap');
+
+      function clearShayariTimers() {
+        shayariTimers.forEach((t) => clearTimeout(t));
+        shayariTimers = [];
+      }
+
+      function revealAllShayari() {
+        clearShayariTimers();
+        poetryLines.forEach((line) => line.classList.add('show'));
+        skipBtn.classList.add('hidden');
+        shayariNextWrap.classList.add('show');
+      }
+
+      function startShayariReveal() {
+        clearShayariTimers();
+        poetryLines.forEach((line) => line.classList.remove('show'));
+        skipBtn.classList.remove('hidden');
+        shayariNextWrap.classList.remove('show');
+
+        poetryLines.forEach((line, idx) => {
+          const timer = setTimeout(() => {
+            line.classList.add('show');
+            if (idx === poetryLines.length - 1) {
+              skipBtn.classList.add('hidden');
+              setTimeout(() => shayariNextWrap.classList.add('show'), 700);
+            }
+          }, idx * 1200);
+          shayariTimers.push(timer);
+        });
+      }
+
+      skipBtn.addEventListener('click', revealAllShayari);
+
+      document.getElementById('btn-to-question').addEventListener('click', () => {
+        playChime([523.25, 659.25], 0.65);
+        goToStage('stage-question', null);
+      });
+
+      /* =================================================================
+         FINAL QUESTION STAGE (PLAYFUL "NO" & GLOWING "YES")
+         ================================================================= */
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const noPrompt = document.getElementById('no-prompt');
+      const playground = document.getElementById('question-playground');
+
+      const noMessages = [
+        'Arre sach mein nahi? Ek baar aur soch lo 😉',
+        'Dil se padha nahi shayad... phir se try karo 🥺',
+        'Chalo ab muskura bhi do, Yes click karke dekho ✨'
+      ];
+      let noCount = 0;
+
+      noBtn.addEventListener('click', () => {
+        playChime([392, 349.23], 0.35);
+        noPrompt.textContent = noMessages[noCount % noMessages.length];
+        noCount++;
+
+        // Safe bounded nudge inside container
+        const maxOffsetX = Math.min(playground.clientWidth * 0.22, 60);
+        const maxOffsetY = 26;
+        const rx = (Math.random() * 2 - 1) * maxOffsetX;
+        const ry = (Math.random() * 2 - 1) * maxOffsetY;
+        noBtn.style.transform = `translate(${rx.toFixed(1)}px, ${ry.toFixed(1)}px)`;
+
+        // Gently make Yes button glow brighter & slightly bigger
+        const scale = Math.min(1 + noCount * 0.06, 1.24);
+        yesBtn.style.transform = `scale(${scale})`;
+        yesBtn.style.boxShadow = `0 0 ${24 + noCount * 8}px rgba(255, 77, 121, 0.75), 0 0 ${14 + noCount * 5}px rgba(245, 208, 138, 0.5)`;
+      });
+
+      yesBtn.addEventListener('click', () => {
+        playChime([523.25, 659.25, 783.99, 1046.5], 1.4);
+        celebrationMode = true;
+        warmOverlay.style.opacity = '0.9';
+        spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 70);
+        goToStage('stage-finale', null);
+      });
+
+      /* =================================================================
+         FINALE BUTTONS (RE-READ & RESTART)
+         ================================================================= */
+      document.getElementById('btn-reread').addEventListener('click', () => {
+        celebrationMode = false;
+        petalMode = true;
+        goToStage('stage-shayari', null);
+        setTimeout(startShayariReveal, 550);
+      });
+
+      document.getElementById('btn-restart').addEventListener('click', () => {
+        celebrationMode = false;
+        petalMode = false;
+        warmOverlay.style.opacity = '0';
+        // Reset Step 2
+        openedClue = false;
+        clueCards.forEach((c) => c.classList.remove('opened'));
+        step2NextWrap.classList.remove('show');
+        // Reset Step 3
+        litStars.clear();
+        starBtns.forEach((b) => b.classList.remove('lit'));
+        starCounter.textContent = '0 / 3 sitaare roshan';
+        btnStep3.disabled = true;
+        step3NextWrap.classList.remove('show');
+        // Reset Step 4
+        step4Completed = false;
+        veilSlider.value = 0;
+        sliderFill.style.width = '0%';
+        sliderTeaser.textContent = 'Dheere dheere...';
+        sliderTarget.style.transform = 'scale(1)';
+        // Reset Step 5
+        sealBroken = false;
+        waxSealBtn.style.display = 'flex';
+        waxSealBtn.style.opacity = '1';
+        waxSealBtn.style.transform = 'scale(1)';
+        countdownRing.classList.remove('active');
+        // Reset Question
+        noCount = 0;
+        noPrompt.textContent = '';
+        noBtn.style.transform = 'translate(0,0)';
+        yesBtn.style.transform = 'scale(1)';
+        yesBtn.style.boxShadow = '';
+
+        goToStage('stage-1', 1);
+      });
+
+      /* =================================================================
+         60FPS HTML5 CANVAS: STARS, FIREFLIES, PETALS & HEART BURSTS
+         ================================================================= */
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0;
+
+      function resizeCanvas() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // Twinkling background stars
+      const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005,
+        vy: Math.random() * 0.12 + 0.03
+      }));
+
+      // Floating rose petals (active during Shayari & Finale)
+      const petals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H - H,
+        size: Math.random() * 6 + 5,
+        vx: Math.random() * 0.6 - 0.3,
+        vy: Math.random() * 0.7 + 0.45,
+        angle: Math.random() * Math.PI * 2,
+        spin: Math.random() * 0.02 - 0.01,
+        opacity: Math.random() * 0.45 + 0.25
+      }));
+
+      // Burst particles (hearts & golden sparkles)
+      const bursts = [];
+
+      function spawnBurst(cx, cy, count = 55) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 5.2 + 1.4;
+          const isHeart = Math.random() < 0.38;
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            decay: Math.random() * 0.012 + 0.008,
+            size: isHeart ? Math.random() * 7 + 6 : Math.random() * 3 + 1.5,
+            isHeart,
+            color: isHeart
+              ? (Math.random() < 0.5 ? '#ff5c8a' : '#f5a6b8')
+              : (Math.random() < 0.6 ? '#f5d08a' : '#fff6ee')
+          });
+        }
+      }
+
+      function drawHeart(x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.translate(x, y);
+        ctx.beginPath();
+        const s = size / 2;
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.4, -s * 0.5, -s * 0.6, -s * 1.5, 0, -s * 0.4);
+        ctx.bezierCurveTo(s * 0.6, -s * 1.5, s * 1.4, -s * 0.5, 0, s * 0.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let frameTick = 0;
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        frameTick++;
+
+        // Draw twinkling stars
+        stars.forEach((s) => {
+          s.alpha += s.speed;
+          if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+          s.y -= s.vy;
+          if (s.y < -4) {
+            s.y = H + 4;
+            s.x = Math.random() * W;
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 240, 218, ${s.alpha})`;
+          ctx.fill();
+        });
+
+        // Draw falling rose petals
+        if (petalMode || celebrationMode) {
+          petals.forEach((p) => {
+            p.x += p.vx + Math.sin(frameTick * 0.015 + p.angle) * 0.35;
+            p.y += p.vy;
+            p.angle += p.spin;
+            if (p.y > H + 16) {
+              p.y = -16;
+              p.x = Math.random() * W;
+            }
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.globalAlpha = p.opacity;
+            ctx.fillStyle = '#d9486b';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+        }
+
+        // Occasional gentle celebration sparkles
+        if (celebrationMode && frameTick % 26 === 0) {
+          spawnBurst(Math.random() * W, Math.random() * H * 0.75, 10);
+        }
+
+        // Draw burst particles
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.04; // soft gravity
+          b.life -= b.decay;
+          if (b.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          if (b.isHeart) {
+            drawHeart(b.x, b.y, b.size, b.color, b.life);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = b.life;
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>
